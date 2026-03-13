@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Cyber School</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <header role="banner">
+        <div class="container">
+            <div class="logo">Cyber School</div>
+            <nav role="navigation" aria-label="Main Navigation">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <div class="user-menu">
+                    <a href="#" class="auth-links" data-auth="login">Login</a>
+                    <a href="#" class="auth-links" data-auth="signup">Signup</a>
+                </div>
+                <div class="search-container">
+                    <input type="text" id="search" placeholder="Search courses..." aria-label="Search courses">
+                </div>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="contact-hero">
+            <div class="container">
+                <h1>Contact Us</h1>
+                <p>Have questions? We're here to help.</p>
+            </div>
+        </section>
+        <section class="contact-content">
+            <div class="container">
+                <div class="contact-form">
+                    <h2>Get in Touch</h2>
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" placeholder="How can we help?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="6" placeholder="Your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h2>Our Office</h2>
+                    <p><strong>Address:</strong> 123 Learning Ave, Education City</p>
+                    <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                    <p><strong>Email:</strong> support@udemyclone.com</p>
+                    <p><strong>Hours:</strong> Mon-Fri 9am-6pm EST</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">Cyber School</div>
+                <p>Learn Technology, Anywhere</p>
+                <nav>
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
+            <div class="social-links">
+                <a href="#">Facebook</a>
+                <a href="#">Twitter</a>
+                <a href="#">Instagram</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" aria-labelledby="login-title" role="dialog">
+        <div class="modal-content" role="document">
+            <span class="close-btn" onclick="closeLoginModal()" aria-label="Close">&times;</span>
+            <div class="modal-header">
+                <h2 id="login-title">Login</h2>
+            </div>
+            <form id="loginForm" onsubmit="event.preventDefault(); alert('Login successful!'); closeLoginModal();">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="Your password" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+            <p style="text-align:center; margin-top:15px;">
+                <a href="#" onclick="openSignupModal(); closeLoginModal();">Create an account</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal" aria-labelledby="signup-title" role="dialog">
+        <div class="modal-content" role="document">
+            <span class="close-btn" onclick="closeSignupModal()" aria-label="Close">&times;</span>
+            <div class="modal-header">
+                <h2 id="signup-title">Create Account</h2>
+            </div>
+            <form id="signupForm" onsubmit="event.preventDefault(); alert('Signup successful!'); closeSignupModal();">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            <p style="text-align:center; margin-top:15px;">
+                <a href="#" onclick="openLoginModal(); closeSignupModal();">Already have an account?</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Close modals on backdrop click and Escape key
+        document.addEventListener('click', e => {
+            if (e.target.classList.contains('modal')) closeLoginModal();
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') document.querySelectorAll('.modal.active')?.forEach(m => closeLoginModal());
+        });
+    </script>
+</body>
+</html>
